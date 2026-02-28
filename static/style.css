@@ -211,6 +211,21 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);height:10
 /* Discussion input */
 .discussion-input{padding:.5rem .7rem;border-top:1px solid var(--border);background:var(--bg-card)}
 
+.voice-status{
+  display:none;padding:.3rem .6rem;font-size:.72rem;font-weight:600;
+  color:var(--red);background:var(--red-dim);border-radius:4px;margin-bottom:.35rem;
+  animation:pulse .8s infinite;align-items:center;gap:6px;
+}
+.voice-status.active{display:flex}
+.voice-status .voice-bar{display:flex;gap:2px;align-items:center}
+.voice-status .voice-bar span{width:3px;background:var(--red);border-radius:2px;animation:vbar .6s ease infinite alternate}
+.voice-status .voice-bar span:nth-child(1){height:8px;animation-delay:0s}
+.voice-status .voice-bar span:nth-child(2){height:14px;animation-delay:.15s}
+.voice-status .voice-bar span:nth-child(3){height:10px;animation-delay:.3s}
+.voice-status .voice-bar span:nth-child(4){height:16px;animation-delay:.1s}
+.voice-status .voice-bar span:nth-child(5){height:6px;animation-delay:.25s}
+@keyframes vbar{to{height:4px}}
+
 .discussion-form{display:flex;gap:.35rem;align-items:center}
 
 .discussion-form input{

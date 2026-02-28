@@ -143,9 +143,10 @@
           </div>
 
           <div class="discussion-input">
+            <div class="voice-status" id="voiceStatus"></div>
             <form id="discussionForm" class="discussion-form">
               <input type="text" id="discussionInput" placeholder="Type your response..." autocomplete="off" />
-              <button type="button" class="btn-mic" id="micBtn" title="Hold to speak">
+              <button type="button" class="btn-mic recording" id="micBtn" title="Mic is ON — click to mute">
                 <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" fill="currentColor"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <button type="submit" class="btn-send" id="sendBtn">
@@ -191,11 +192,10 @@
             <!-- Phase progress -->
             <div class="phase-section">
               <div class="phase-track" id="phaseTrack">
-                <div class="phase-step active" data-phase="introduction">Intro</div>
-                <div class="phase-step" data-phase="background">Background</div>
-                <div class="phase-step" data-phase="behavioral">Behavioral</div>
-                <div class="phase-step" data-phase="technical">Technical</div>
-                <div class="phase-step" data-phase="closing">Closing</div>
+                <div class="phase-step active" data-phase="intro">Intro</div>
+                <div class="phase-step" data-phase="problem">Problem</div>
+                <div class="phase-step" data-phase="coding">Coding</div>
+                <div class="phase-step" data-phase="review">Review</div>
                 <div class="phase-step" data-phase="decision">Decision</div>
               </div>
             </div>

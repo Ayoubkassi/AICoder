@@ -1,9 +1,10 @@
 import os
 import subprocess
 import tempfile
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, Response
 from dotenv import load_dotenv
 from mistralai import Mistral
+from elevenlabs.client import ElevenLabs
 
 load_dotenv()
 
@@ -11,6 +12,10 @@ app = Flask(__name__, static_folder="static", static_url_path="")
 
 api_key = os.environ.get("MISTRAL_API_KEY", "")
 client = None
+
+eleven_key = os.environ.get("ELEVENLABS_API_KEY", "")
+eleven_voice = os.environ.get("ELEVENLABS_VOICE_ID", "1kPiKqeeOH1T30gvvZOi")
+eleven_client = None
 
 
 @app.route("/")
@@ -32,7 +37,7 @@ def chat():
 
     try:
         response = client.chat.complete(
-            model="mistral-medium-latest",
+            model="mistral-large-2512",
             messages=messages,
             temperature=0.7,
             max_tokens=2048,
@@ -40,6 +45,32 @@ def chat():
         )
         content = response.choices[0].message.content
         return jsonify({"content": content})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/tts", methods=["POST"])
+def tts():
+    global eleven_client
+    if not eleven_key:
+        return jsonify({"error": "Set ELEVENLABS_API_KEY in .env"}), 500
+
+    text = request.json.get("text", "")
+    if not text:
+        return jsonify({"error": "No text"}), 400
+
+    if eleven_client is None:
+        eleven_client = ElevenLabs(api_key=eleven_key)
+
+    try:
+        audio = eleven_client.text_to_speech.convert(
+            text=text,
+            voice_id=eleven_voice,
+            model_id="eleven_multilingual_v2",
+            output_format="mp3_44100_128",
+        )
+        audio_bytes = b"".join(audio)
+        return Response(audio_bytes, mimetype="audio/mpeg")
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
